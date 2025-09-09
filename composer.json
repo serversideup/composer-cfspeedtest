@@ -1,6 +1,6 @@
 {
   "name": "serversideup/cfspeedtest",
-  "description": "Distribute yet-another-bench-script as a Composer package.",
+  "description": "Distribute cfspeedtest as a Composer package.",
   "bin": [
       "bin/cfspeedtest"
     ],
