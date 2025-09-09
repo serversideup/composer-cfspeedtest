@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+SCRIPT_DIR=$(cd -P "$(dirname "$0")" && pwd -P)
+CFSPEED_ARCH=""
+CFSPEED_OS=""
+
+arch() {
+    uname -m
+}
+
+os() {
+    uname
+}
+
+if [ "$(os)" = "Linux" ]; then
+    CFSPEED_OS="unknown-linux-gnu"
+    CFSPEED_ARCH="$(arch)"
+elif [ "$(os)" = "Darwin" ]; then
+    CFSPEED_OS="apple-darwin"
+    if [ "$(arch)" = "arm64" ]; then
+        CFSPEED_ARCH="aarch64"
+    else
+        echo "Unsupported OS and architecture: $(os) $(arch)" >&2
+        exit 1
+    fi
+else
+    echo "Unsupported operating system: $(os)" >&2
+    exit 1
+fi
+
+exec "$SCRIPT_DIR/cfspeedtest_${CFSPEED_ARCH}-${CFSPEED_OS}" "$@"
