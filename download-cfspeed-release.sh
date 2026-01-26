@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 SCRIPT_DIR=$(dirname $(readlink -f $0))
-CFSPEEDTEST_VERSION="1.4.1"
+CFSPEEDTEST_VERSION="2.1.0"
 CFSPEEDTEST_ARCH=("aarch64-apple-darwin" "aarch64-unknown-linux-gnu" "x86_64-unknown-linux-gnu")
 DEST_DIR="${SCRIPT_DIR}/bin" 
 
